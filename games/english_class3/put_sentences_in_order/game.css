@@ -1,0 +1,74 @@
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    background: linear-gradient(#e3f2fd, #bbdefb);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background: #ffffff;
+    padding: 40px;
+    width: 650px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    color: #6a1b9a;
+    margin-top: 0;
+}
+
+.instruction {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #f1f8e9;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: grab;
+    box-shadow: 0 4px 0 #c5e1a5;
+}
+
+li.dragging {
+    opacity: 0.5;
+}
+
+button {
+    margin: 15px 10px;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+#checkBtn {
+    background: #43a047;
+    box-shadow: 0 5px 0 #2e7d32;
+}
+
+#nextBtn {
+    background: #1e88e5;
+    box-shadow: 0 5px 0 #1565c0;
+}
+
+#feedback {
+    font-size: 22px;
+    min-height: 30px;
+    margin-top: 15px;
+    font-weight: bold;
+}

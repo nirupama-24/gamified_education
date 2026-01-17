@@ -1,0 +1,64 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#e3f2fd, #fce4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.game-container {
+    background: white;
+    width: 380px;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+#targetWord {
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.letters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.letters button {
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    border-radius: 50%;
+    border: none;
+    background: #81d4fa;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #4fc3f7;
+}
+
+.letters button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #4fc3f7;
+}
+
+#feedback {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.reset-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    background: #ffab91;
+    cursor: pointer;
+}

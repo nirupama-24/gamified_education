@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* 🌈 Animated background */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #a18cd1, #fbc2eb, #84fab0, #8fd3f4);
+    background-size: 800% 800%;
+    animation: bgMove 18s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🧩 Main game card */
+.game-container {
+    background: white;
+    padding: 45px;
+    border-radius: 28px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 650px;
+    width: 92%;
+    animation: popIn 0.8s ease;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8) translateY(40px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* 🎯 Heading */
+h1 {
+    margin-top: 0;
+    font-size: 34px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ➗ Expression */
+#expression-area {
+    font-size: 52px;
+    font-weight: 700;
+    margin: 30px 0;
+    color: #333;
+    letter-spacing: 6px;
+    animation: pulseGlow 2.5s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 0 rgba(106,17,203,0.3); }
+    50% { text-shadow: 0 0 20px rgba(106,17,203,0.5); }
+    100% { text-shadow: 0 0 0 rgba(106,17,203,0.3); }
+}
+
+/* 🎮 Options */
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* 🔘 Parenthesis buttons */
+.paren-btn {
+    background: white;
+    border: 2px solid #6a11cb;
+    color: #6a11cb;
+    padding: 14px 26px;
+    font-size: 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: monospace;
+    box-shadow: 0 6px 0 #6a11cb;
+}
+
+.paren-btn:hover {
+    background: #6a11cb;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(106,17,203,0.4);
+}
+
+.paren-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #6a11cb;
+}
+
+/* 🎯 Target */
+#target {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+#target span {
+    color: #2575fc;
+    font-weight: bold;
+    font-size: 36px;
+}
+
+/* ✅ / ❌ Feedback */
+#feedback {
+    height: 34px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.correct {
+    color: #2ecc71;
+    animation: correctPop 0.6s ease;
+}
+
+@keyframes correctPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.wrong {
+    color: #e74c3c;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+/* ➡️ Next button */
+#nextBtn {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.2);
+}
+
+#nextBtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 30px rgba(37,117,252,0.4);
+}
+
+#nextBtn:active {
+    transform: translateY(3px);
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+}

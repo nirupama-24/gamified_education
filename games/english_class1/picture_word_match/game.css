@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f8ff;
+    text-align: center;
+}
+
+.game-container {
+    background: white;
+    width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.instruction {
+    color: #555;
+}
+
+.game-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.pictures img {
+    width: 100px;
+    margin-bottom: 20px;
+    cursor: grab;
+}
+
+.words {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.word-box {
+    width: 150px;
+    padding: 15px;
+    background: #e3f2fd;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+#feedback {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 15px;
+}

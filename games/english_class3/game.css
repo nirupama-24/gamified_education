@@ -1,0 +1,280 @@
+/* English Class 3 - High Level Animations */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+:root {
+    --primary: #8e44ad; /* Purple */
+    --secondary: #3498db; /* Blue */
+    --accent: #f1c40f;
+    --success: #2ecc71;
+    --error: #e74c3c;
+    --dark: #2c3e50;
+    --light: #ecf0f1;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background-color: #f4f6f8;
+    background-image: radial-gradient(#dfe6e9 10%, transparent 11%);
+    background-size: 30px 30px;
+    margin: 0;
+    padding: 0;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.game-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.game-header {
+    margin-bottom: 30px;
+    animation: slideDown 0.8s ease-out;
+}
+
+.game-title {
+    font-size: 3.5rem;
+    color: var(--primary);
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    margin: 0;
+}
+
+.score-board {
+    font-size: 2rem;
+    background: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    border: 3px solid var(--primary);
+    transition: transform 0.2s;
+}
+
+/* Game Area */
+.game-area {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Drop Zones */
+.drop-zones {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.drop-box {
+    flex: 1;
+    min-height: 150px;
+    border-radius: 20px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+}
+
+.drop-box h3 {
+    width: 100%;
+    margin: 0 0 15px 0;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+#noun-box { background: #e9f7ff; border: 3px dashed #3498db; }
+#noun-box h3 { color: #3498db; }
+#verb-box { background: #e8f8f5; border: 3px dashed #2ecc71; }
+#verb-box h3 { color: #2ecc71; }
+
+.drop-box.drag-over {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* Word Cards */
+.words-pool {
+    min-height: 100px;
+    padding: 20px;
+    background: #f0f3f5;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.word-card {
+    padding: 15px 30px;
+    background: white;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    cursor: grab;
+    transition: all 0.2s ease-out;
+    user-select: none;
+    animation: popIn 0.5s backwards;
+}
+
+.word-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.word-card.dragging {
+    opacity: 0.4;
+    transform: scale(1.1) rotate(3deg);
+}
+
+/* Animations */
+@keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); box-shadow: 0 0 20px var(--color); }
+    100% { transform: scale(1); }
+}
+
+@keyframes errorShake {
+    10%, 90% { transform: translateX(-5px); }
+    20%, 80% { transform: translateX(5px); }
+    30%, 50%, 70% { transform: translateX(-8px); }
+    40%, 60% { transform: translateX(8px); }
+}
+
+.correct-noun {
+    background: #3498db !important;
+    color: white !important;
+    animation: popIn 0.3s;
+}
+
+.correct-verb {
+    background: #2ecc71 !important;
+    color: white !important;
+    animation: popIn 0.3s;
+}
+
+.wrong-anim {
+    animation: errorShake 0.5s ease-in-out;
+    border-color: var(--error) !important;
+}
+
+.score-pop { animation: popIn 0.3s ease-out; }
+
+.back-link {
+    display: inline-block;
+    margin-top: 40px;
+    color: #7f8c8d;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+.back-link:hover { color: var(--primary); }
+
+/* Final Score Screen */
+.final-score-container h2 {
+    font-size: 3rem;
+    color: var(--primary);
+    animation: slideDown 0.8s ease-out;
+}
+.final-score-container p {
+    font-size: 1.5rem;
+    animation: slideDown 0.8s 0.2s ease-out backwards;
+}
+.final-score-container button {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    animation: popIn 0.5s 0.5s ease-out backwards;
+}
+
+/* --- Multiplication Grid Game Styles --- */
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background: #ecf0f1;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    border-radius: 10px;
+    transition: width 0.5s ease-out;
+}
+
+.multiplication-question-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.grid-container {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 30px;
+    justify-content: center;
+    transition: transform 0.5s ease;
+}
+
+.grid-block {
+    width: 35px;
+    height: 35px;
+    background-color: var(--secondary);
+    border-radius: 8px;
+    animation: popIn 0.5s backwards;
+}
+
+.options-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- New Animations for Multiplication Game --- */
+@keyframes gridBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.anim-grid-bounce {
+    animation: gridBounce 0.5s ease-in-out;
+}
+
+.feedback-correct {
+    background: var(--success) !important;
+    color: white !important;
+    animation: popIn 0.5s;
+}
+
+.feedback-wrong {
+    background: var(--error) !important;
+    color: white !important;
+    animation: errorShake 0.5s ease-in-out;
+}

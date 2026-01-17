@@ -1,0 +1,151 @@
+DROP DATABASE IF EXISTS gamified_education;
+CREATE DATABASE gamified_education;
+USE gamified_education;
+
+-- ================================
+-- USERS
+-- ================================
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('student','admin','parent') DEFAULT 'student',
+    standard INT DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ================================
+-- SUBJECTS
+-- ================================
+CREATE TABLE subjects (
+    subject_id INT AUTO_INCREMENT PRIMARY KEY,
+    subject_name VARCHAR(50) NOT NULL UNIQUE,
+    standard_id INT DEFAULT 1
+);
+
+INSERT INTO subjects (subject_name, standard_id) VALUES
+('Mathematics',1),
+('Science',1),
+('English',1),
+('Kannada',1),
+('Hindi',1);
+
+-- ================================
+-- GAMES
+-- ================================
+CREATE TABLE games (
+    game_id INT AUTO_INCREMENT PRIMARY KEY,
+    game_title VARCHAR(150) NOT NULL,
+    subject_id INT NOT NULL,
+    standard_id INT NOT NULL,
+    description TEXT,
+    game_path VARCHAR(255) NOT NULL,
+    difficulty_level VARCHAR(20) DEFAULT 'Easy',
+    max_score INT DEFAULT 100,
+    image_path VARCHAR(255) DEFAULT 'images/default_game.png',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (subject_id) REFERENCES subjects(subject_id)
+);
+
+-- ================================
+-- STUDENT SCORES
+-- ================================
+CREATE TABLE student_scores (
+    score_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    game_id INT NOT NULL,
+    score INT NOT NULL,
+    played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(user_id),
+    FOREIGN KEY (game_id) REFERENCES games(game_id)
+);
+
+-- ================================
+-- BADGES
+-- ================================
+CREATE TABLE badges (
+    badge_id INT AUTO_INCREMENT PRIMARY KEY,
+    badge_name VARCHAR(100),
+    description TEXT,
+    icon VARCHAR(50)
+);
+
+INSERT INTO badges (badge_name, description, icon) VALUES
+('First Win','Won your first game','🏅'),
+('High Scorer','Scored more than 90','⭐'),
+('Math Star','Excellent in mathematics','🧮'),
+('Science Hero','Excellent in science','🔬'),
+('English Champ','Excellent in English','📘');
+
+-- ================================
+-- USER BADGES
+-- ================================
+CREATE TABLE user_badges (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    badge_id INT,
+    awarded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (badge_id) REFERENCES badges(badge_id)
+);
+
+-- ================================
+-- PARENTS
+-- ================================
+CREATE TABLE parents (
+    parent_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    child_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (child_id) REFERENCES users(user_id)
+);
+
+-- ================================
+-- SAMPLE USERS
+-- ================================
+INSERT INTO users (name, email, password, role, standard) VALUES
+('Admin','admin@gamified.com',MD5('admin123'),'admin',1),
+('Student One','student@gamified.com',MD5('student123'),'student',3);
+
+-- ================================
+-- AUTO-REGISTER ALL GAMES
+-- ================================
+
+INSERT INTO games (game_title, subject_id, standard_id, description, game_path) VALUES
+
+-- STANDARD 1
+('Count the Fruits',1,1,'Count fruits','games/mathematics_class1/count_the_fruits.php'),
+('Fruit Count Pop',1,1,'Pop fruits','games/mathematics_class1/fruit_count_pop/index.php'),
+('Big or Small',1,1,'Compare numbers','games/mathematics_class1/big_or_small/index.php'),
+
+('A or An',3,1,'Choose articles','games/english_class1/a_or_an.php'),
+('Picture Word Match',3,1,'Match words and pictures','games/english_class1/picture_word_match/index.php'),
+
+('Living vs Non Living',2,1,'Sort living things','games/science_class1/living_vs_nonliving.php'),
+('Good Habits Hero',2,1,'Good vs bad habits','games/science_class1/good_habits_hero/index.php'),
+
+('Kannada Letters',4,1,'Learn Kannada','games/kannada_class1/identify_kannada_letters.php'),
+('ಚಿತ್ರ–ಪದ ಹೊಂದಾಣಿಕೆ',4,1,'Match Kannada words','games/kannada_class1/picture_word_match/index.php'),
+
+('Hindi Letters',5,1,'Learn Hindi','games/hindi_class1/match_hindi_letters.php'),
+('स्वर लोक',5,1,'Vowel world','games/hindi_class1/swar_lok/index.php'),
+
+-- STANDARD 2
+('Add the Blocks',1,2,'Visual addition','games/mathematics_class2/add_the_blocks.php'),
+('Even or Odd',1,2,'Even odd','games/mathematics_class2/even_odd/index.php'),
+
+('Opposite Words',3,2,'Find opposites','games/english_class2/opposite_words.php'),
+('Word Builder',3,2,'Build words','games/english_class2/word_builder/index.php'),
+
+('Force & Motion Playground',2,2,'Physics play','games/science_shared/force_motion_playground/index.php'),
+
+-- STANDARD 3
+('Multiplication Grid',1,3,'Multiplication','games/mathematics_class3/multiplication_grid/index.php'),
+('Understanding Parentheses',1,3,'Order of operations','games/mathematics_class3/understanding_parentheses/index.php'),
+('Guess the Number',1,3,'Logic game','games/mathematics_class3/guess_the_number/index.php'),
+
+('Match Causes and Effects',3,3,'Cause & effect','games/english_class3/match_causes_effects/index.php'),
+('Put Sentences in Order',3,3,'Arrange story','games/english_class3/put_sentences_in_order/index.php'),
+
+('Group the Animals',2,3,'Animal classification','games/science_class3/identify_grouping_animals/index.php');

@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    font-family: 'Noto Sans Kannada', Arial, sans-serif;
+    background: #e3f2fd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.instruction {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+img {
+    width: 160px;
+    margin: 15px 0;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    background: #4db6ac;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #26a69a;
+}
+
+#feedback {
+    font-size: 22px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.next-btn {
+    margin-top: 15px;
+    background: #42a5f5;
+}

@@ -1,0 +1,211 @@
+/* Kannada Class 2 - High Level Animations */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600;800&display=swap'); /* Great for Kannada */
+
+:root {
+    --primary: #f39c12; /* Yellow */
+    --secondary: #c0392b; /* Red */
+    --accent: #2980b9;
+    --success: #27ae60;
+    --error: #e74c3c;
+    --dark: #2c3e50;
+    --light: #fff8e1;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Baloo Tamma 2', 'Poppins', sans-serif;
+    background-color: var(--light);
+    background-image: radial-gradient(#fde3a7 15%, transparent 16%), radial-gradient(#fde3a7 15%, transparent 16%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    margin: 0;
+    padding: 0;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.game-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.game-header {
+    margin-bottom: 30px;
+    animation: slideDown 0.8s ease-out;
+}
+
+.game-title {
+    font-size: 3.5rem;
+    color: var(--secondary);
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    margin: 0;
+}
+
+.score-board {
+    font-size: 2rem;
+    background: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    font-weight: 800;
+    color: var(--success);
+    border: 3px solid var(--success);
+    transition: transform 0.2s;
+}
+
+/* Game Area */
+.game-area {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid var(--primary);
+}
+
+.hint-display {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Word Building Area */
+.word-slots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    min-height: 80px;
+}
+
+.slot {
+    width: 70px;
+    height: 70px;
+    border-bottom: 4px solid var(--dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--dark);
+    transition: all 0.3s;
+    background: #fdfaf2;
+    border-radius: 10px 10px 0 0;
+}
+
+.slot.filled {
+    border-bottom-color: var(--accent);
+    background: #eaf2f8;
+    animation: snapIn 0.3s ease-out;
+}
+
+/* Letter Pool */
+.letters-pool {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: var(--light);
+    border-radius: 20px;
+    min-height: 100px;
+}
+
+.letter-btn {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 15px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--dark);
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--primary);
+    transition: all 0.2s;
+    font-family: 'Baloo Tamma 2', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: popIn 0.4s backwards;
+}
+
+.letter-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 0 var(--primary);
+    background: #fff8e1;
+}
+
+.letter-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--primary);
+}
+
+.letter-btn.used {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0);
+}
+
+/* Animations */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0); }
+    80% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes snapIn {
+    0% { transform: scale(1.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(39, 174, 96, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+}
+
+@keyframes errorShake {
+    10%, 90% { transform: translateX(-5px); }
+    20%, 80% { transform: translateX(5px); }
+    30%, 50%, 70% { transform: translateX(-8px); }
+    40%, 60% { transform: translateX(8px); }
+}
+
+.correct-anim {
+    background-color: var(--success) !important;
+    color: white !important;
+    border-color: var(--success) !important;
+    animation: successPulse 0.8s ease-out forwards;
+}
+
+.wrong-anim {
+    background-color: var(--error) !important;
+    color: white !important;
+    border-color: var(--error) !important;
+    animation: errorShake 0.5s ease-in-out;
+}
+
+.score-pop { animation: popIn 0.3s ease-out; }
+
+.back-link {
+    display: inline-block;
+    margin-top: 40px;
+    color: #636e72;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+.back-link:hover { color: var(--secondary); }

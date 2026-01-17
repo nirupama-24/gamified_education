@@ -1,0 +1,128 @@
+/* ===== Global Page Styling ===== */
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #eef2ff, #dbeafe);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Game Container (BIG CARD) ===== */
+.game-box {
+    background: #ffffff;
+    width: 600px;
+    padding: 40px;
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22);
+    text-align: center;
+    animation: popIn 0.6s ease;
+}
+
+/* ===== Heading ===== */
+.game-box h1 {
+    margin-top: 0;
+    font-size: 36px;
+    color: #6c5ce7;
+}
+
+/* ===== Question Text ===== */
+#question {
+    font-size: 28px;
+    margin: 26px 0;
+    font-weight: bold;
+    color: #333;
+}
+
+/* ===== Options Area ===== */
+#choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+/* ===== Option Buttons ===== */
+#choices button {
+    background: #183288;
+    border: none;
+    border-radius: 20px;
+    padding: 18px 32px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 6px 0 #2b49c1;
+}
+
+#choices button:hover {
+    background: #c7d2fe;
+    transform: translateY(-3px);
+}
+
+#choices button:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #324fc2;
+}
+
+/* ===== Feedback Text ===== */
+#feedback {
+    font-size: 24px;
+    margin-top: 16px;
+    min-height: 30px;
+    font-weight: bold;
+}
+
+/* ===== Next Button ===== */
+button {
+    margin-top: 26px;
+    padding: 18px 44px;
+    font-size: 22px;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #34d399, #10b981);
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 6px 0 #059669;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #059669;
+}
+
+/* ===== Entry Animation ===== */
+@keyframes popIn {
+    0% {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 768px) {
+    .game-box {
+        width: 90%;
+        padding: 28px;
+    }
+
+    #question {
+        font-size: 24px;
+    }
+
+    #choices button {
+        font-size: 20px;
+        padding: 14px 26px;
+    }
+}

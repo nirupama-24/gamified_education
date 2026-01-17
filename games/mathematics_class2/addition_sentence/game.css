@@ -1,0 +1,77 @@
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    background: linear-gradient(#e3f2fd, #bbdefb);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-box {
+    background: #fff;
+    width: 540px;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #1565c0;
+}
+
+.instruction {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.problem {
+    font-size: 64px;
+    font-weight: bold;
+    color: #2e7d32;
+    margin: 20px 0;
+}
+
+input {
+    width: 70%;
+    padding: 14px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: 2px solid #90caf9;
+    text-align: center;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    font-size: 20px;
+    padding: 14px 32px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    background: #64b5f6;
+    color: #fff;
+    box-shadow: 0 6px 0 #1e88e5;
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #1e88e5;
+}
+
+.next-btn {
+    background: #43a047;
+    box-shadow: 0 6px 0 #2e7d32;
+}
+
+#feedback {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}

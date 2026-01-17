@@ -1,0 +1,188 @@
+/* =============================
+   GLOBAL BACKGROUND
+============================= */
+body {
+    font-family: 'Comic Sans MS', 'Poppins', Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at top, #e0f7ff, #fce4ec, #ede7f6);
+    background-size: 300% 300%;
+    animation: skyMove 15s ease infinite;
+}
+
+@keyframes skyMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =============================
+   GAME CARD (GLASS EFFECT)
+============================= */
+.game-container {
+    width: 420px;
+    padding: 30px 25px;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+
+    text-align: center;
+    animation: cardFloat 1s ease-out;
+}
+
+@keyframes cardFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =============================
+   HEADINGS
+============================= */
+h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    background: linear-gradient(45deg, #42a5f5, #ab47bc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.instruction {
+    font-size: 15px;
+    color: #555;
+}
+
+/* =============================
+   NUMBERS AREA
+============================= */
+.numbers {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 35px 0;
+}
+
+/* =============================
+   NUMBER BOXES
+============================= */
+.number-box {
+    width: 120px;
+    height: 120px;
+    border-radius: 22px;
+
+    font-size: 44px;
+    font-weight: bold;
+    line-height: 120px;
+
+    background: linear-gradient(145deg, #e3f2fd, #ffffff);
+    box-shadow:
+        0 12px 25px rgba(0,0,0,0.15),
+        inset 0 4px 6px rgba(255,255,255,0.8);
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    animation: tileFloat 3s ease-in-out infinite;
+}
+
+@keyframes tileFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.number-box:hover {
+    transform: scale(1.12) rotate(-2deg);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+}
+
+/* =============================
+   CORRECT / WRONG STATES
+============================= */
+.correct {
+    background: linear-gradient(145deg, #a5d6a7, #e8f5e9) !important;
+    animation: correctCelebrate 0.7s ease;
+    box-shadow: 0 0 30px rgba(76,175,80,0.8);
+}
+
+@keyframes correctCelebrate {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.35) rotate(5deg); }
+    70%  { transform: scale(1.2) rotate(-3deg); }
+    100% { transform: scale(1.15) rotate(0); }
+}
+
+.wrong {
+    background: linear-gradient(145deg, #ef9a9a, #ffcdd2) !important;
+    animation: wiggle 0.45s ease;
+}
+
+@keyframes wiggle {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(-6deg); }
+    40% { transform: rotate(6deg); }
+    60% { transform: rotate(-4deg); }
+    80% { transform: rotate(4deg); }
+    100% { transform: rotate(0); }
+}
+
+/* =============================
+   FEEDBACK TEXT
+============================= */
+#feedback {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+    animation: popText 0.4s ease;
+}
+
+@keyframes popText {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =============================
+   NEXT BUTTON
+============================= */
+button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #42a5f5, #7e57c2);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 16px 30px rgba(0,0,0,0.35);
+}
+
+button:active {
+    transform: scale(0.95);
+}

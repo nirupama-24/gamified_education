@@ -1,0 +1,188 @@
+/* ===== Magical Animated Background ===== */
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #e3f2fd, transparent 40%),
+        radial-gradient(circle at 80% 30%, #bbdefb, transparent 40%),
+        linear-gradient(135deg, #e3f2fd, #bbdefb);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bgFloat 10s ease-in-out infinite alternate;
+}
+
+@keyframes bgFloat {
+    0% { background-position: 0% 0%, 100% 0%, 0% 0%; }
+    100% { background-position: 10% 10%, 90% 20%, 100% 100%; }
+}
+
+/* ===== Game Card ===== */
+.game-box {
+    background: linear-gradient(180deg, #ffffff, #f4f9ff);
+    width: 560px;
+    padding: 45px;
+    border-radius: 34px;
+    text-align: center;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 4px rgba(33, 150, 243, 0.08);
+    animation: popIn 0.7s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+}
+
+/* Sparkle border glow */
+.game-box::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 38px;
+    background: linear-gradient(90deg, #64b5f6, #81c784, #64b5f6);
+    opacity: 0.6;
+    z-index: -1;
+    filter: blur(14px);
+    animation: glowMove 4s linear infinite;
+}
+
+@keyframes glowMove {
+    0% { filter: blur(12px) hue-rotate(0deg); }
+    100% { filter: blur(12px) hue-rotate(360deg); }
+}
+
+/* ===== Title ===== */
+.game-box h1 {
+    font-size: 40px;
+    color: #1565c0;
+    margin-bottom: 10px;
+    animation: bounceTitle 1.2s ease;
+}
+
+@keyframes bounceTitle {
+    0% { transform: translateY(-30px); opacity: 0; }
+    60% { transform: translateY(10px); }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Instruction ===== */
+.instruction {
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: #444;
+}
+
+/* ===== Number Display ===== */
+#numberBox {
+    font-size: 90px;
+    font-weight: bold;
+    margin: 30px 0;
+    color: #2e7d32;
+    animation: pulseNumber 1.6s infinite;
+}
+
+@keyframes pulseNumber {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); text-shadow: 0 0 18px rgba(46,125,50,0.5); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Buttons ===== */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.buttons button {
+    font-size: 24px;
+    padding: 18px 44px;
+    border-radius: 26px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #64b5f6, #1e88e5);
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 8px 0 #1565c0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: buttonFloat 2.5s ease-in-out infinite alternate;
+}
+
+.buttons button:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+@keyframes buttonFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+}
+
+.buttons button:hover {
+    transform: translateY(-8px) scale(1.05);
+}
+
+.buttons button:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #1565c0;
+}
+
+/* ===== Feedback ===== */
+#feedback {
+    font-size: 28px;
+    margin-top: 22px;
+    min-height: 34px;
+    font-weight: bold;
+    animation: fadePop 0.5s ease;
+}
+
+@keyframes fadePop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Next Button ===== */
+.next-btn {
+    margin-top: 28px;
+    font-size: 22px;
+    padding: 14px 38px;
+    border-radius: 24px;
+    border: none;
+    background: linear-gradient(135deg, #66bb6a, #2e7d32);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #1b5e20;
+    transition: transform 0.2s ease;
+}
+
+.next-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.next-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 3px 0 #1b5e20;
+}
+
+/* ===== Entry Animation ===== */
+@keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    .game-box {
+        width: 90%;
+        padding: 30px;
+    }
+
+    #numberBox {
+        font-size: 70px;
+    }
+
+    .buttons button {
+        font-size: 20px;
+        padding: 14px 28px;
+    }
+}
